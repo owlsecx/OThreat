@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OThreat
+GenericName=URL Threat Intelligence
+Comment=Malicious URL reputation checker via VirusTotal and URLScan.io (authorized use)
+Exec=x-terminal-emulator -e bash -c "sudo /usr/bin/OThreat; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OWeb;
+Keywords=OThreat;owlsec;url;virustotal;urlscan;threat;
+StartupNotify=true

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "othreat"
+version = "1.0"
+description = "OThreat is a malicious-URL intelligence engine that checks URL reputation against VirusTotal and URLScan.io. It submits and correlates results from both services to give a consolidated verdict, and supports batch analysis with CSV/JSON export."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ['threat', 'security', 'owlsec']
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OThreat = "othreat.entry_point:main_guard"
+
+[tool.setuptools]
+packages = ["othreat"]
