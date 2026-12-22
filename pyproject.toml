@@ -20,6 +20,7 @@ classifiers = [
     "Topic :: Security",
 ]
 dependencies = [
+    "cryptography",
     "requests",
 ]
 

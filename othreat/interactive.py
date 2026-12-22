@@ -50,7 +50,7 @@ def _do_full_check(url: str, do_vt: bool = True,
 
     _LAST_RESULTS = report
     _SESSION_HISTORY.append(report)
-    append_history(report)
+    append_history(report, do_vt=do_vt, do_us=do_us)
 
     print_report(report)
 
@@ -129,7 +129,7 @@ def module_batch_check():
     _LAST_RESULTS = {"batch": reports}
     for r in reports:
         _SESSION_HISTORY.append(r)
-        append_history(r)
+        append_history(r, do_vt=do_vt, do_us=do_us)
 
     # Summary table
     print_header("Batch Summary")
