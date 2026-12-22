@@ -11,6 +11,22 @@ from .verdict import _VERDICT_COLOR, _VERDICT_ICON
 #   HISTORY
 # ══════════════════════════════════════════════════════════════════════
 
+def _history_url(value):
+    """Keep the origin only. Paths and queries may contain access tokens."""
+    from urllib.parse import urlsplit
+    try:
+        parsed = urlsplit(value if "://" in value else "//" + value)
+        host = parsed.hostname
+        if not host or any(ch in host for ch in ("@", "\\", "%")):
+            return "[REDACTED]"
+        if ":" in host:
+            host = "[" + host + "]"
+        port = f":{parsed.port}" if parsed.port is not None else ""
+        return (parsed.scheme + "://" if parsed.scheme else "") + host + port
+    except (ValueError, TypeError, AttributeError):
+        return "[REDACTED]"
+
+
 def load_history() -> List[Dict]:
     if not os.path.isfile(HISTORY_FILE):
         return []
@@ -23,7 +39,7 @@ def load_history() -> List[Dict]:
 def append_history(report: Dict):
     history = load_history()
     history.append({
-        "url":       report.get("url",""),
+        "url":       _history_url(report.get("url","")),
         "verdict":   report.get("verdict",""),
         "timestamp": report.get("timestamp",""),
     })
